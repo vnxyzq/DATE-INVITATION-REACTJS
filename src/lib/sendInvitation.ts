@@ -8,6 +8,7 @@ interface TemplateParams {
   time: string
   venue: string
   sent_at: string
+  [key: string]: string
 }
 
 export async function sendInvitation(payload: InvitationPayload): Promise<SendResult> {

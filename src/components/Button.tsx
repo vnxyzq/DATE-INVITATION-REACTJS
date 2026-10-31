@@ -1,7 +1,7 @@
-import { motion } from 'framer-motion'
-import type { ButtonHTMLAttributes, ReactNode } from 'react'
+import { motion, type HTMLMotionProps } from 'framer-motion'
+import type { ReactNode } from 'react'
 
-interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
+interface ButtonProps extends Omit<HTMLMotionProps<'button'>, 'children' | 'ref'> {
   variant?: 'primary' | 'secondary' | 'ghost'
   children: ReactNode
 }
