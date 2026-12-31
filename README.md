@@ -1,137 +1,90 @@
-# Can I Date You? 💌
+<div align="center">
 
-A handmade, playful, single-page date invitation with a Filipino street-food soul.
-Four quick steps, one runaway "No" button, and a thermal-paper receipt of your date —
-with her answers delivered straight to your Gmail via EmailJS. No backend, no database.
+<!-- Replace this URL with a real banner or screenshot of your app -->
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:ff6b6b,100:feca57&height=200§ion=header&text=Can%20I%20Date%20You%3F%20%F0%9F%92%8C&fontSize=42&fontColor=ffffff&fontAlignY=38&desc=A%20handmade%2C%20playful%20date%20invite%20with%20a%20Filipino%20street-food%20soul&descAlignY=58&descSize=16" width="100%" alt="Can I Date You Banner" />
+
+<br />
+
+<!-- Tech Stack Badges -->
+![Vite](https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white)
+![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
+![EmailJS](https://img.shields.io/badge/EmailJS-FF6B6B?style=for-the-badge&logo=gmail&logoColor=white)
+![Vercel](https://img.shields.io/badge/Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white)
+
+<br />
+
+[![Live Demo](https://img.shields.io/badge/Live_Demo-Visit_Site-ff6b6b?style=flat-square&logo=vercel)](http://kiara.novatexstudios.xyz/)
+[![No Backend](https://img.shields.io/badge/Backend-None_Needed-2ecc71?style=flat-square)](#-emailjs--gmail-setup)
+[![License](https://img.shields.io/badge/License-MIT-blue?style=flat-square)](#)
+
+<p align="center">
+  <b>Four quick steps. One runaway "No" button. One thermal-paper receipt of your date.</b><br />
+  All answers are delivered straight to your Gmail via EmailJS — zero backend, zero database.
+</p>
+
+</div>
 
 ---
 
-## ✅ What to customize first
+## ✨ Features
 
-- [ ] `src/config.ts` → her name (`partnerName`), your name (`myName`), your Gmail (`myEmail`)
-- [ ] The five venues + captions in `config.venues`
-- [ ] Receipt copy (subtotal, tax, quote, stamp text) in `config.receipt`
-- [ ] The typewriter door line + headlines in `config.door` / `config.question`
-- [ ] `.env.local` → your 3 EmailJS IDs (see setup below)
-- [ ] `index.html` → swap `og:image` for a real image URL so the WhatsApp/iMessage preview looks good
+<table>
+  <tr>
+    <td width="50%">
+      <h3>🏃‍♂️ Runaway "No" Button</h3>
+      Dodges cursors and fingers playfully, while remaining fully keyboard-operable and accessible.
+    </td>
+    <td width="50%">
+      <h3>🧾 Thermal-Paper Receipt</h3>
+      Generates a printable-style receipt with random barcodes, custom quotes, and a date summary.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%">
+      <h3>💾 Smart Autosave</h3>
+      Progress automatically saves to <code>localStorage</code> so an accidental refresh never wipes her answers.
+    </td>
+    <td width="50%">
+      <h3>📅 Calendar Export & Audio</h3>
+      Includes <code>.ics</code> calendar file generation and optional WebAudio chimes (muted by default).
+    </td>
+  </tr>
+  <tr>
+    <td width="50%">
+      <h3>🥚 Secret Easter Egg</h3>
+      Type <code>"yes"</code> anywhere on the keyboard to trigger a shower of hearts.
+    </td>
+    <td width="50%">
+      <h3>♿ Motion Friendly</h3>
+      Respects <code>prefers-reduced-motion</code> by disabling confetti, print animations, and drifting hearts.
+    </td>
+  </tr>
+</table>
 
 ---
 
-## Quick start
+## ✅ Customization Checklist
+
+Before deploying, personalize these files:
+
+- [ ] **`src/config.ts`** — Update `partnerName`, `myName`, and `myEmail`
+- [ ] **`config.venues`** — Swap in your 5 favorite street-food spots + captions
+- [ ] **`config.receipt`** — Edit the subtotal, tax, quote, and stamp text
+- [ ] **`config.door` / `config.question`** — Tweak the typewriter intro line & headlines
+- [ ] **`.env.local`** — Add your 3 EmailJS keys *(see setup below)*
+- [ ] **`index.html`** — Replace `og:image` with a real image URL for rich WhatsApp/iMessage previews
+
+---
+
+## 🚀 Quick Start
 
 ```bash
+# 1. Install dependencies
 npm install
+
+# 2. Start local dev server
 npm run dev
-```
 
-Production build (static, Vercel-ready):
-
-```bash
+# 3. Build for production (outputs static dist/ folder)
 npm run build
-```
-
-Outputs `dist/` — a fully static site. No server code.
-
----
-
-## EmailJS + Gmail setup (step by step)
-
-The email **is** your dashboard. When she taps *"Send this to him 💌"*, the browser
-calls EmailJS directly and the answers land in your Gmail.
-
-1. **Create a free account** at [https://www.emailjs.com](https://www.emailjs.com).
-2. **Add a Gmail service** — *Email Services → Add New Service → Gmail*, then OAuth-connect
-   the Google account you want to receive the answers in. EmailJS will give you a
-   **Service ID** (e.g. `service_abc123`).
-3. **Create an email template** — *Email Templates → Add New Template*.
-   Set the subject to:
-
-   ```
-   💌 She said yes — here are the details
-   ```
-
-   Put **your Gmail address** in the **To Email** field.
-4. **Map the six variables** into the template body. Use exactly these keys:
-
-   ```
-   Partner: {{partner_name}}
-   Answer:  {{answer}}
-   Date:    {{date}}
-   Time:    {{time}}
-   Venue:   {{venue}}
-   Sent at: {{sent_at}}
-   ```
-
-   Save the template and copy its **Template ID** (e.g. `template_xyz789`).
-5. **Copy the credentials into your project.** Duplicate the example file and fill it in:
-
-   ```bash
-   cp .env.example .env.local
-   ```
-
-   ```env
-   VITE_EMAILJS_SERVICE_ID=service_abc123
-   VITE_EMAILJS_TEMPLATE_ID=template_xyz789
-   VITE_EMAILJS_PUBLIC_KEY=YOUR_PUBLIC_KEY
-   ```
-
-   Your **Public Key** is in *Account → General*.
-6. **Restart `npm run dev`** and test the full flow.
-
-> **Limits & security:** the free tier is **200 emails/month** (plenty for one date).
-> In the EmailJS dashboard, enable the **Allowed Domains** (origin list) so only your
-> deployed Vercel URL can send — this blocks anyone else from burning your quota
-> with your public key. If the env vars are missing, the app warns in the console
-> and shows a friendly fallback with a pre-filled `mailto:` link — her answers are
-> never lost.
-
----
-
-## Editing `src/config.ts`
-
-Everything personalizable lives in one file — no component edits needed:
-
-| Key | What it controls |
-|---|---|
-| `partnerName` / `myName` / `myEmail` | Who she is, who you are, where answers go (fallback) |
-| `door` | Typewriter intro line + button text |
-| `question` | Headline, Yes/No labels, the surrender label |
-| `dateTime` | Labels, continue button, the soft nudge text |
-| `venue` | Headline, confirm label, preview-ticket lead-in |
-| `receipt` | Every line printed on the receipt |
-| `venues` | The five food spots: emoji, name, one-line caption |
-
----
-
-## Deploy to Vercel
-
-1. Push this folder to a GitHub/GitLab repo.
-2. In [Vercel](https://vercel.com) → **Add New → Project** → import the repo.
-3. Framework preset: **Vite** (auto-detected). Build command `npm run build`, output `dist`.
-4. Add the three environment variables in **Project → Settings → Environment Variables**
-   (`VITE_EMAILJS_SERVICE_ID`, `VITE_EMAILJS_TEMPLATE_ID`, `VITE_EMAILJS_PUBLIC_KEY`).
-5. Deploy. Then add your `https://your-app.vercel.app` domain to the EmailJS
-   **Allowed Domains** allowlist.
-
----
-
-## Project structure
-
-```
-src/
-  components/   StepDoor, StepQuestion, StepDateTime, StepVenue, Receipt,
-                Button, HeartField, RunawayNo, Barcode
-  lib/          sendInvitation.ts (EmailJS), ics.ts (calendar file),
-                barcode.ts (random bars), chime.ts (WebAudio)
-  hooks/        useRunawayButton.ts, useLocalDraft.ts (localStorage autosave)
-  types/        invitation.ts
-  config.ts     ← all names, venues, and copy live here
-```
-
-## Notes
-
-- Answers autosave to `localStorage` — a refresh won't wipe her progress.
-- Type **"yes"** anywhere on the keyboard for a heart shower 🥚.
-- The chime is muted by default; the bell toggle (bottom right) turns sound on.
-- `prefers-reduced-motion` disables confetti, the print animation, and drifting hearts.
-- The runaway "No" dodges the mouse/finger but stays fully keyboard-operable.
